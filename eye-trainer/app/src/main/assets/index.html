@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#202020">
+  <title>Light Eye</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Тренировка глаз">
+    <div class="progress-rail" aria-hidden="true"><span id="session-progress"></span></div>
+
+    <nav class="tools" aria-label="Режим тренировки">
+      <button class="tool is-active" data-mode="track" aria-label="Слежение" aria-pressed="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="4.5" width="16" height="21" rx="2.4"/><path d="M12 27.5h8M13 8h6"/></svg>
+      </button>
+      <button class="tool" data-mode="orbit" aria-label="Круговое движение" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5.2c-5.3 0-9.5 4.1-9.5 9.2 0 4.7 3.8 8.6 8.7 9.1"/><path d="m11 5.8 5-2.1 2.2 5.1"/><path d="M16 26.8c5.3 0 9.5-4.1 9.5-9.2 0-4.7-3.8-8.6-8.7-9.1"/><path d="m21 26.2-5 2.1-2.2-5.1"/></svg>
+      </button>
+      <button class="tool" data-mode="focus" aria-label="Фокусировка" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13c3.2-4.6 7.2-6.9 12-6.9S24.8 8.4 28 13"/><path d="M4 19c3.2 4.6 7.2 6.9 12 6.9S24.8 23.6 28 19"/><circle cx="16" cy="16" r="4.2"/><circle class="solid" cx="16" cy="16" r="1.6"/></svg>
+      </button>
+    </nav>
+
+    <section id="motion-field" class="motion-field" aria-live="off">
+      <div id="eye" class="eye">
+        <svg viewBox="0 0 100 200" role="img" aria-label="Анимированный глаз">
+          <path class="eye-shadow" d="M50 4C36 23 17 46 17 83c0 48 19 82 33 111 14-29 33-63 33-111C83 46 64 23 50 4Z"/>
+          <path class="eye-white" d="M50 4C36 23 17 46 17 83c0 48 19 82 33 111 14-29 33-63 33-111C83 46 64 23 50 4Z"/>
+          <path class="eye-rim" d="M50 7C37 26 20 48 20 83c0 43 17 75 30 103 13-28 30-60 30-103C80 48 63 26 50 7Z"/>
+          <circle class="iris-outer" cx="50" cy="83" r="30"/>
+          <circle class="iris-inner" cx="50" cy="83" r="23"/>
+          <circle class="pupil" cx="52" cy="84" r="15"/>
+          <ellipse class="glint" cx="59" cy="72" rx="6" ry="10"/>
+        </svg>
+      </div>
+      <svg id="cue" class="cue" viewBox="0 0 64 64" aria-hidden="true">
+        <path id="cue-path" d="M32 49V15M16 31l16-16 16 16"/>
+      </svg>
+    </section>
+
+    <footer class="bottom-controls">
+      <button id="pause-button" class="progress-ring" aria-label="Приостановить тренировку" aria-pressed="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle class="ring-base" cx="24" cy="24" r="18.5"/>
+          <circle id="ring-progress" class="ring-progress" cx="24" cy="24" r="18.5"/>
+          <path id="pause-glyph" d="M20 17v14M28 17v14"/>
+        </svg>
+      </button>
+      <button id="panel-toggle" class="panel-toggle" aria-label="Показать настройки" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </footer>
+
+    <section id="control-panel" class="control-panel" aria-hidden="true">
+      <div class="panel-handle"></div>
+      <div class="panel-row"><span>Тренировка глаз</span><span id="clock">05:14</span></div>
+      <div class="panel-track"><span id="panel-progress"></span></div>
+      <div class="panel-actions">
+        <button id="restart-button">Сначала</button>
+        <button id="panel-pause">Пауза</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
