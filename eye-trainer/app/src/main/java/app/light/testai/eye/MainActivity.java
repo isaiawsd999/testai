@@ -51,10 +51,17 @@ public final class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (webView != null) {
-            webView.evaluateJavascript("window.eyeTrainerBack && window.eyeTrainerBack()", null);
-        } else {
-            super.onBackPressed();
+        if (webView == null) {
+            finish();
+            return;
         }
+        webView.evaluateJavascript(
+            "window.eyeTrainerBack ? String(window.eyeTrainerBack()) : 'false'",
+            result -> {
+                if ("false".equals(result) || "\"false\"".equals(result)) {
+                    finish();
+                }
+            }
+        );
     }
 }
