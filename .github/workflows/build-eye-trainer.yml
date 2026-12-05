@@ -1,0 +1,61 @@
+name: Build Light Eye APK
+
+on:
+  push:
+    branches:
+      - "codex/eye-training-demo"
+    paths:
+      - "eye-trainer/**"
+      - ".github/workflows/build-eye-trainer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Build debug APK
+        run: gradle --no-daemon -p eye-trainer assembleDebug
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LightEyeTrainer-debug
+          path: eye-trainer/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Commit APK to test branch
+        run: |
+          cp eye-trainer/app/build/outputs/apk/debug/app-debug.apk eye-trainer/LightEyeTrainer.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add eye-trainer/LightEyeTrainer.apk
+          if git diff --cached --quiet; then
+            echo "APK is already up to date."
+          else
+            git commit -m "build: publish Light Eye Trainer APK"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
