@@ -3,6 +3,7 @@
   const eye = document.getElementById("eye");
   const cue = document.getElementById("cue");
   const cuePath = document.getElementById("cue-path");
+  const pauseGlyph = document.getElementById("pause-glyph");
   const rail = document.getElementById("session-progress");
   const ring = document.getElementById("ring-progress");
   const clock = document.getElementById("clock");
@@ -20,6 +21,7 @@
   let pausedTotal = 0;
   let selectedMode = "track";
   let panelOpen = false;
+  let lastMotionTick = -1;
 
   const arrows = {
     up: "M32 49V15M16 31l16-16 16 16",
@@ -112,13 +114,20 @@
     panelProgress.style.width = (fraction * 100).toFixed(2) + "%";
     ring.style.strokeDashoffset = String(circumference * (1 - (seconds % 24) / 24));
     clock.textContent = mm + ":" + ss;
-    applyMode(seconds);
+
+    const motionTick = Math.floor(seconds * 2);
+    if (motionTick !== lastMotionTick) {
+      lastMotionTick = motionTick;
+      applyMode(seconds);
+    }
 
     if (seconds >= duration && pausedAt === null) {
       pausedAt = now;
       pauseButton.classList.add("paused");
       pauseButton.setAttribute("aria-pressed", "true");
       pauseButton.setAttribute("aria-label", "Продолжить тренировку");
+      panelPause.textContent = "Продолжить";
+      pauseGlyph.setAttribute("d", "M20 16L31 24L20 32Z");
     }
     requestAnimationFrame(update);
   }
@@ -130,6 +139,7 @@
       pauseButton.setAttribute("aria-pressed", "true");
       pauseButton.setAttribute("aria-label", "Продолжить тренировку");
       panelPause.textContent = "Продолжить";
+      pauseGlyph.setAttribute("d", "M20 16L31 24L20 32Z");
     } else {
       pausedTotal += performance.now() - pausedAt;
       pausedAt = null;
@@ -137,6 +147,7 @@
       pauseButton.setAttribute("aria-pressed", "false");
       pauseButton.setAttribute("aria-label", "Приостановить тренировку");
       panelPause.textContent = "Пауза";
+      pauseGlyph.setAttribute("d", "M20 17v14M28 17v14");
     }
   }
 
@@ -155,10 +166,12 @@
     startedAt = performance.now();
     pausedAt = null;
     pausedTotal = 0;
+    lastMotionTick = -1;
     pauseButton.classList.remove("paused");
     pauseButton.setAttribute("aria-pressed", "false");
     pauseButton.setAttribute("aria-label", "Приостановить тренировку");
     panelPause.textContent = "Пауза";
+    pauseGlyph.setAttribute("d", "M20 17v14M28 17v14");
   });
 
   modes.forEach((button) => {
@@ -169,6 +182,7 @@
         item.classList.toggle("is-active", active);
         item.setAttribute("aria-pressed", String(active));
       });
+      applyMode(elapsedSeconds(performance.now()));
     });
   });
 
